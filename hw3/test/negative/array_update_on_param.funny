@@ -1,0 +1,5 @@
+// Negative: a[i] = v on a parameter desugars to a = set(a, i, v); a is readonly.
+bad(a:int[], i:int) returns r:int {
+  a[i] = 0;
+  r = a[i];
+}

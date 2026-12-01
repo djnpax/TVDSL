@@ -1,0 +1,4 @@
+// Negative (bonus): cannot infer type of local s (no constraints).
+bad() returns r:int uses s {
+  r = 0;
+}

@@ -1,0 +1,4 @@
+// Negative: if condition is not a predicate.
+bad() returns r:int {
+  if (1) { r = 0; } else { r = 1; }
+}

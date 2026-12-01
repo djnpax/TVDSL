@@ -1,0 +1,8 @@
+// Negative: return value not defined on every path.
+bad(a:int) returns r:int {
+  if (a > 0) {
+    a = a;
+  } else {
+    r = 0;
+  }
+}

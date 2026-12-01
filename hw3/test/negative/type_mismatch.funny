@@ -1,0 +1,4 @@
+// Negative: assigning int to an int[] result.
+bad() returns r:int[] {
+  r = 1;
+}

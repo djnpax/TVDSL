@@ -1,0 +1,10 @@
+// Arrays, length, inferred locals (textbook chapter 5, section 5.6).
+sum(a:int[]) returns r:int uses i, n {
+  n = length(a);
+  r = 0;
+  i = 0;
+  while (i < n) {
+    r = r + a[i];
+    i = i + 1;
+  }
+}

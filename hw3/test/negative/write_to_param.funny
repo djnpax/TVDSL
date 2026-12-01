@@ -1,0 +1,5 @@
+// Negative: writing to a parameter is forbidden.
+bad(a:int) returns r:int {
+  a = a - 1;
+  r = a;
+}

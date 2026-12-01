@@ -1,0 +1,7 @@
+// Negative (bonus): conflicting constraints during type inference.
+// From x = length(a) -> x:int; from x = a -> x:int[]. Conflict.
+bad(a:int[]) returns r:int uses x {
+  x = length(a);
+  x = a;
+  r = x;
+}

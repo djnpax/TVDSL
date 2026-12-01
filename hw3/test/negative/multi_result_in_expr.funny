@@ -1,0 +1,5 @@
+// Negative: multi-result call used inside an expression.
+pair(a:int) returns x:int, y:int { x = a; y = a; }
+main() returns r:int {
+  r = pair(1) + 2;
+}

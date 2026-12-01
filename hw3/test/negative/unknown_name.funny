@@ -1,0 +1,4 @@
+// Negative: unknown name in body.
+main() returns r:int {
+  r = x + 1;
+}

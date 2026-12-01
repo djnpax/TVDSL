@@ -1,0 +1,8 @@
+// Recursive factorial.
+fact(n:int) returns r:int {
+  if (n == 0) {
+    r = 1;
+  } else {
+    r = n * fact(n - 1);
+  }
+}

@@ -1,0 +1,5 @@
+// Negative: wrong argument count.
+f(a:int) returns r:int { r = a; }
+main() returns r:int {
+  r = f(1, 2);
+}

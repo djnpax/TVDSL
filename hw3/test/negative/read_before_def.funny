@@ -1,0 +1,5 @@
+// Negative: reading a local before its first assignment.
+bad() returns r:int uses i {
+  r = i;
+  i = 0;
+}

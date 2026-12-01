@@ -1,0 +1,9 @@
+// Multiple returns and tuple assignment.
+swap(a:int, b:int) returns x:int, y:int {
+  x, y = id(b, a);
+}
+
+id(p:int, q:int) returns u:int, v:int {
+  u = p;
+  v = q;
+}
