@@ -1,0 +1,3 @@
+inc(a:int) requires a >= 0 returns r:int {
+    r = a + 1;
+}

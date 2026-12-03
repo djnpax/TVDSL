@@ -1,0 +1,10 @@
+sumTo(n:int) requires n >= 0 returns s:int uses i:int {
+    i = 0;
+    s = 0;
+    while (i <= n)
+        invariant 0 <= i and i <= n + 1 and s >= 0
+    {
+        s = s + i;
+        i = i + 1;
+    }
+}

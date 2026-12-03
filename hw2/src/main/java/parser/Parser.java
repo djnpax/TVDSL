@@ -29,10 +29,6 @@ public final class Parser {
                 if (check(TokenType.EOF)) {
                     break;
                 }
-                if (check(TokenType.KW_FUNCTION)) {
-                    error(peek(), "ключевое слово function не входит в грамматику Funny");
-                    advance();
-                }
                 if (!check(TokenType.IDENT)) {
                     error(peek(), "ожидалась функция, найдено " + describe(peek()));
                     recoverFunction();
