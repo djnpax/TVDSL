@@ -1,0 +1,125 @@
+-- HW5. Peterson's mutual exclusion, 2 processes.
+-- Main model for NuSMV 2.7.x. Asynchronous interleaving semantics:
+-- a non-deterministic scheduler picks which process makes the next move.
+--
+-- State machine per process P[i]:
+--   rem  -> want      (non-deterministic entry request)
+--   want -> wait      (sets flag[i] := TRUE, turn := 1-i)
+--   wait -> cs        (entry condition: !flag[1-i] OR turn = i)
+--   wait -> wait      (busy wait, stays)
+--   cs   -> rem       (sets flag[i] := FALSE)
+--
+-- Variables
+--   pc0, pc1 : {rem, want, wait, cs}
+--   flag0, flag1 : boolean
+--   turn     : {zero, one}    (Peterson's turn variable, 0 or 1)
+--   running  : {p0, p1}       (scheduler choice for this step)
+--
+-- Fairness: each process runs infinitely often (weak fairness on `running`).
+
+MODULE main
+VAR
+    pc0   : {rem, want, wait, cs};
+    pc1   : {rem, want, wait, cs};
+    flag0 : boolean;
+    flag1 : boolean;
+    turn  : {zero, one};
+    running : {p0, p1};
+
+ASSIGN
+    init(pc0) := rem;
+    init(pc1) := rem;
+    init(flag0) := FALSE;
+    init(flag1) := FALSE;
+    init(turn) := zero;
+    init(running) := {p0, p1};
+
+    next(running) := {p0, p1};
+
+    -- Process P0
+    next(pc0) := case
+        running = p0 & pc0 = rem                          : want;
+        running = p0 & pc0 = want                         : wait;
+        running = p0 & pc0 = wait & (!flag1 | turn = zero) : cs;
+        running = p0 & pc0 = wait                         : wait;
+        running = p0 & pc0 = cs                           : rem;
+        TRUE : pc0;
+    esac;
+
+    next(flag0) := case
+        running = p0 & pc0 = want : TRUE;
+        running = p0 & pc0 = cs   : FALSE;
+        TRUE : flag0;
+    esac;
+
+    -- Process P1
+    next(pc1) := case
+        running = p1 & pc1 = rem                          : want;
+        running = p1 & pc1 = want                         : wait;
+        running = p1 & pc1 = wait & (!flag0 | turn = one) : cs;
+        running = p1 & pc1 = wait                         : wait;
+        running = p1 & pc1 = cs                           : rem;
+        TRUE : pc1;
+    esac;
+
+    next(flag1) := case
+        running = p1 & pc1 = want : TRUE;
+        running = p1 & pc1 = cs   : FALSE;
+        TRUE : flag1;
+    esac;
+
+    -- Turn variable: written by each process when entering `want`.
+    -- P0 sets turn := one  (i.e. 1, the *other* process's id).
+    -- P1 sets turn := zero (i.e. 0, the *other* process's id).
+    next(turn) := case
+        running = p0 & pc0 = want : one;
+        running = p1 & pc1 = want : zero;
+        TRUE : turn;
+    esac;
+
+-- Weak fairness: each process is scheduled infinitely often.
+FAIRNESS running = p0;
+FAIRNESS running = p1;
+
+-- ============================================================================
+-- Properties.
+-- Each property has a natural-language comment + formula. CTL and LTL both
+-- used; at least one CTL formula (P6) is required by HW5 spec when NuSMV is
+-- the main tool.
+-- ============================================================================
+
+-- P1 (safety, LTL): Mutual exclusion. At no point are both processes in CS.
+-- Formula: G !(pc0 = cs & pc1 = cs)
+LTLSPEC G !(pc0 = cs & pc1 = cs);
+
+-- P2 (safety, LTL): A process holds its flag while in CS.
+-- Formula: G (pc0 = cs -> flag0)  AND  G (pc1 = cs -> flag1)
+LTLSPEC G (pc0 = cs -> flag0);
+LTLSPEC G (pc1 = cs -> flag1);
+
+-- P3 (safety, LTL): A process holds its flag while in WAIT
+--   (it must set the flag *before* entering wait, and may not drop it
+--   before entering CS).
+-- Formula: G (pc0 = wait -> flag0)
+LTLSPEC G (pc0 = wait -> flag0);
+
+-- P4 (liveness, LTL): Deadlock-freedom. Always eventually someone is in CS.
+-- Formula: G F (pc0 = cs | pc1 = cs)
+LTLSPEC G F (pc0 = cs | pc1 = cs);
+
+-- P5 (liveness, LTL): Starvation-freedom for P0.
+--   Whenever P0 is in `want` (i.e. it has just decided to try entering),
+--   it will eventually reach CS.
+-- Formula: G (pc0 = want -> F pc0 = cs)
+LTLSPEC G (pc0 = want -> F pc0 = cs);
+
+-- P6 (liveness, CTL): From any reachable state, on all fair paths,
+--   if P0 is in `want` then it eventually reaches CS.
+--   (CTL formula AG (pc0 = want -> AF pc0 = cs); with FAIRNESS above.)
+-- Formula: AG (pc0 = want -> AF pc0 = cs)
+SPEC AG (pc0 = want -> AF pc0 = cs);
+
+-- P6b (CTL, sanity): From any reachable state it is *possible* to reach CS.
+--   Existential liveness, weaker than P6. Useful for contrast with P6.
+-- Formula: AG EF (pc0 = cs)
+SPEC AG EF (pc0 = cs);

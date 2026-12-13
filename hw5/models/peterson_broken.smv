@@ -1,0 +1,70 @@
+-- HW5. Peterson's mutual exclusion, 2 processes — BROKEN variant.
+--
+-- The `turn` variable is left at its initial value `zero` forever
+-- (P0/P1 do NOT update turn when entering `want`). Without the turn
+-- assignment, mutual exclusion can be violated: both processes can
+-- simultaneously see `!flag[other] | turn = me` as TRUE while the other
+-- has its flag set, because the turn tie-breaker is missing.
+--
+-- This file is used to demonstrate a counterexample for property P1
+-- (mutual exclusion) and to contrast with the correct model.
+
+MODULE main
+VAR
+    pc0   : {rem, want, wait, cs};
+    pc1   : {rem, want, wait, cs};
+    flag0 : boolean;
+    flag1 : boolean;
+    turn  : {zero, one};     -- never written: stays zero
+    running : {p0, p1};
+
+ASSIGN
+    init(pc0) := rem;
+    init(pc1) := rem;
+    init(flag0) := FALSE;
+    init(flag1) := FALSE;
+    init(turn) := zero;
+    init(running) := {p0, p1};
+
+    next(running) := {p0, p1};
+
+    next(pc0) := case
+        running = p0 & pc0 = rem                          : want;
+        running = p0 & pc0 = want                         : wait;
+        running = p0 & pc0 = wait & (!flag1 | turn = zero) : cs;
+        running = p0 & pc0 = wait                         : wait;
+        running = p0 & pc0 = cs                           : rem;
+        TRUE : pc0;
+    esac;
+    next(flag0) := case
+        running = p0 & pc0 = want : TRUE;
+        running = p0 & pc0 = cs   : FALSE;
+        TRUE : flag0;
+    esac;
+
+    next(pc1) := case
+        running = p1 & pc1 = rem                          : want;
+        running = p1 & pc1 = want                         : wait;
+        -- BUG: turn is always `zero`, so P1's entry condition
+        -- `!flag0 | turn = one` is just `!flag0`. P1 can enter CS while P0
+        -- is also in CS if flag0 is briefly FALSE between P0 leaving and
+        -- re-entering the protocol. Demonstrates mutual exclusion failure.
+        running = p1 & pc1 = wait & !flag0                : cs;
+        running = p1 & pc1 = wait                         : wait;
+        running = p1 & pc1 = cs                           : rem;
+        TRUE : pc1;
+    esac;
+    next(flag1) := case
+        running = p1 & pc1 = want : TRUE;
+        running = p1 & pc1 = cs   : FALSE;
+        TRUE : flag1;
+    esac;
+
+    -- turn is never updated.
+    next(turn) := turn;
+
+FAIRNESS running = p0;
+FAIRNESS running = p1;
+
+-- Mutual exclusion (expected to FAIL here).
+LTLSPEC G !(pc0 = cs & pc1 = cs);

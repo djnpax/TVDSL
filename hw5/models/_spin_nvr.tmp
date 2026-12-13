@@ -1,0 +1,58 @@
+never p1 {    /* !([] (! (((pc[0]==CS)) && ((pc[1]==CS))))) */
+T0_init:
+	do
+	:: atomic { (! ((! (((pc[0]==CS)) && ((pc[1]==CS)))))) -> assert(!(! ((! (((pc[0]==CS)) && ((pc[1]==CS))))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never p2a {    /* !([] ((! ((pc[0]==CS))) || ((flag[0]==1)))) */
+T0_init:
+	do
+	:: atomic { (! (((! ((pc[0]==CS))) || ((flag[0]==1))))) -> assert(!(! (((! ((pc[0]==CS))) || ((flag[0]==1)))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never p2b {    /* !([] ((! ((pc[1]==CS))) || ((flag[1]==1)))) */
+T0_init:
+	do
+	:: atomic { (! (((! ((pc[1]==CS))) || ((flag[1]==1))))) -> assert(!(! (((! ((pc[1]==CS))) || ((flag[1]==1)))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never p3 {    /* !([] ((! ((pc[0]==WAIT))) || ((flag[0]==1)))) */
+T0_init:
+	do
+	:: atomic { (! (((! ((pc[0]==WAIT))) || ((flag[0]==1))))) -> assert(!(! (((! ((pc[0]==WAIT))) || ((flag[0]==1)))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never p4 {    /* !([] (<> (((pc[0]==CS)) || ((pc[1]==CS))))) */
+T0_init:
+	do
+	:: (! ((((pc[0]==CS)) || ((pc[1]==CS))))) -> goto accept_S4
+	:: (1) -> goto T0_init
+	od;
+accept_S4:
+	do
+	:: (! ((((pc[0]==CS)) || ((pc[1]==CS))))) -> goto accept_S4
+	od;
+}
+never p5 {    /* !([] ((! ((pc[0]==WANT))) || (<> ((pc[0]==CS))))) */
+T0_init:
+	do
+	:: (! ((! ((pc[0]==WANT)))) && ! (((pc[0]==CS)))) -> goto accept_S4
+	:: (1) -> goto T0_init
+	od;
+accept_S4:
+	do
+	:: (! (((pc[0]==CS)))) -> goto accept_S4
+	od;
+}

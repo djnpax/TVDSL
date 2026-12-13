@@ -1,0 +1,40 @@
+ltl p1: [] (! (((pc[0]==CS)) && ((pc[1]==CS))))
+ltl p2a: [] ((! ((pc[0]==CS))) || ((flag[0]==1)))
+ltl p2b: [] ((! ((pc[1]==CS))) || ((flag[1]==1)))
+ltl p3: [] ((! ((pc[0]==WAIT))) || ((flag[0]==1)))
+ltl p4: [] (<> (((pc[0]==CS)) || ((pc[1]==CS))))
+ltl p5: [] ((! ((pc[0]==WANT))) || (<> ((pc[0]==CS))))
+starting claim 6
+Never claim moves to line 51	[(1)]
+  2:	proc  1 (P:1) peterson.pml:35 (state 1)	[pc[me] = WANT]
+  4:	proc  1 (P:1) peterson.pml:37 (state 2)	[flag[me] = 1]
+  4:	proc  1 (P:1) peterson.pml:38 (state 3)	[turn = other]
+  4:	proc  1 (P:1) peterson.pml:39 (state 4)	[pc[me] = WAIT]
+  6:	proc  1 (P:1) peterson.pml:41 (state 6)	[(((flag[other]==0)||(turn==me)))]
+  8:	proc  1 (P:1) peterson.pml:42 (state 7)	[pc[me] = CS]
+ 10:	proc  1 (P:1) peterson.pml:48 (state 9)	[flag[me] = 0]
+ 10:	proc  1 (P:1) peterson.pml:49 (state 10)	[pc[me] = REM]
+ 12:	proc  0 (P:1) peterson.pml:35 (state 1)	[pc[me] = WANT]
+Never claim moves to line 50	[((!(!((pc[0]==WANT)))&&!((pc[0]==CS))))]
+ 14:	proc  1 (P:1) peterson.pml:35 (state 1)	[pc[me] = WANT]
+  <<<<<START OF CYCLE>>>>>
+Never claim moves to line 55	[(!((pc[0]==CS)))]
+ 16:	proc  1 (P:1) peterson.pml:37 (state 2)	[flag[me] = 1]
+ 16:	proc  1 (P:1) peterson.pml:38 (state 3)	[turn = other]
+ 16:	proc  1 (P:1) peterson.pml:39 (state 4)	[pc[me] = WAIT]
+ 18:	proc  1 (P:1) peterson.pml:41 (state 6)	[(((flag[other]==0)||(turn==me)))]
+ 20:	proc  1 (P:1) peterson.pml:42 (state 7)	[pc[me] = CS]
+ 22:	proc  1 (P:1) peterson.pml:48 (state 9)	[flag[me] = 0]
+ 22:	proc  1 (P:1) peterson.pml:49 (state 10)	[pc[me] = REM]
+ 24:	proc  1 (P:1) peterson.pml:35 (state 1)	[pc[me] = WANT]
+spin: trail ends after 24 steps
+#processes: 2
+		pc[0] = 3
+		pc[1] = 3
+		flag[0] = 0
+		flag[1] = 0
+		turn = 0
+ 24:	proc  1 (P:1) peterson.pml:36 (state 5)
+ 24:	proc  0 (P:1) peterson.pml:36 (state 5)
+ 24:	proc  - (p5:1) _spin_nvr.tmp:54 (state 10)
+2 processes created

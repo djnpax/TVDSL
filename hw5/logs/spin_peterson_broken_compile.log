@@ -1,0 +1,28 @@
+ltl p1: [] (! (((pc[0]==CS)) && ((pc[1]==CS))))
+In file included from pan.c:7415:
+pan.b: In function ‘new_state’:
+pan.b:44:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   44 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[1];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+In file included from pan.c:31:
+pan.h:397:15: note: at offset 2 into destination object ‘pc’ of size 2
+  397 |         uchar pc[2];
+      |               ^~
+pan.b:44:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   44 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[1];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+pan.h:397:15: note: at offset 2 into destination object ‘pc’ of size 2
+  397 |         uchar pc[2];
+      |               ^~
+pan.b:28:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   28 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[1];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+pan.h:397:15: note: at offset 2 into destination object ‘pc’ of size 2
+  397 |         uchar pc[2];
+      |               ^~
+pan.b:28:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   28 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[1];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+pan.h:397:15: note: at offset 2 into destination object ‘pc’ of size 2
+  397 |         uchar pc[2];
+      |               ^~

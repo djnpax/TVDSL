@@ -1,0 +1,30 @@
+tl_spin: syntax error, saw '.'
+tl_spin: peterson.pml
+-------------------^
+In file included from pan.c:7713:
+pan.b: In function ‘new_state’:
+pan.b:110:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  110 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[1];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+In file included from pan.c:31:
+pan.h:496:15: note: at offset 2 into destination object ‘pc’ of size 2
+  496 |         uchar pc[2];
+      |               ^~
+pan.b:110:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  110 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[1];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+pan.h:496:15: note: at offset 2 into destination object ‘pc’ of size 2
+  496 |         uchar pc[2];
+      |               ^~
+pan.b:93:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   93 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[2];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+pan.h:496:15: note: at offset 2 into destination object ‘pc’ of size 2
+  496 |         uchar pc[2];
+      |               ^~
+pan.b:93:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   93 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[2];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+pan.h:496:15: note: at offset 2 into destination object ‘pc’ of size 2
+  496 |         uchar pc[2];
+      |               ^~

@@ -1,0 +1,37 @@
+ltl p1: [] (! (((pc[0]==CS)) && ((pc[1]==CS))))
+ltl p2a: [] ((! ((pc[0]==CS))) || ((flag[0]==1)))
+ltl p2b: [] ((! ((pc[1]==CS))) || ((flag[1]==1)))
+ltl p3: [] ((! ((pc[0]==WAIT))) || ((flag[0]==1)))
+ltl p4: [] (<> (((pc[0]==CS)) || ((pc[1]==CS))))
+ltl p5: [] ((! ((pc[0]==WANT))) || (<> ((pc[0]==CS))))
+  the model contains 6 never claims: p5, p4, p3, p2b, p2a, p1
+  only one claim is used in a verification run
+  choose which one with ./pan -a -N name (defaults to -N p1)
+  or use e.g.: spin -search -ltl p1 peterson.pml
+In file included from pan.c:7713:
+pan.b: In function ‘new_state’:
+pan.b:110:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  110 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[1];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+In file included from pan.c:31:
+pan.h:496:15: note: at offset 2 into destination object ‘pc’ of size 2
+  496 |         uchar pc[2];
+      |               ^~
+pan.b:110:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  110 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[1];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+pan.h:496:15: note: at offset 2 into destination object ‘pc’ of size 2
+  496 |         uchar pc[2];
+      |               ^~
+pan.b:93:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   93 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[2];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+pan.h:496:15: note: at offset 2 into destination object ‘pc’ of size 2
+  496 |         uchar pc[2];
+      |               ^~
+pan.b:93:55: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   93 |                 now.pc[ Index(((P0 *)_this)->me, 2) ] = trpt->bup.ovals[2];
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+pan.h:496:15: note: at offset 2 into destination object ‘pc’ of size 2
+  496 |         uchar pc[2];
+      |               ^~
