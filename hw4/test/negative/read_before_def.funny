@@ -1,0 +1,4 @@
+bad() returns r:int uses i {
+  r = i;
+  i = 0;
+}

@@ -1,0 +1,5 @@
+dce(a:int) returns r:int uses x, y {
+  x = a + 0;
+  y = x * 1;
+  r = a;
+}
