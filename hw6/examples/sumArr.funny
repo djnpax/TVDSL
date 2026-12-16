@@ -1,0 +1,15 @@
+
+sumArr(xs:int[])
+requires length(xs) >= 0
+returns s:int
+uses i
+{
+  s = 0;
+  i = 0;
+  while (i != length(xs))
+  invariant 0 <= i and i <= length(xs)
+  {
+    s = s + xs[i];
+    i = i + 1;
+  }
+}

@@ -1,0 +1,20 @@
+
+max3(a:int, b:int, c:int)
+requires true
+returns m:int
+ensures m >= a and m >= b and m >= c and (m == a or m == b or m == c)
+{
+  if (a >= b) {
+    if (a >= c) {
+      m = a;
+    } else {
+      m = c;
+    }
+  } else {
+    if (b >= c) {
+      m = b;
+    } else {
+      m = c;
+    }
+  }
+}
