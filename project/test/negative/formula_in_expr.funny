@@ -1,0 +1,5 @@
+
+f(x: int) => x > 0;
+g(a: int) returns r: int {
+  r = f(a) + 1;
+}

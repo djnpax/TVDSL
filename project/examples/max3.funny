@@ -1,0 +1,12 @@
+
+max3(a: int, b: int, c: int)
+  requires a >= 0 and b >= 0 and c >= 0
+  returns r: int
+  ensures r >= a and r >= b and r >= c and (r == a or r == b or r == c)
+{
+  if (a > b) {
+    if (a > c) { r = a; } else { r = c; }
+  } else {
+    if (b > c) { r = b; } else { r = c; }
+  }
+}

@@ -1,0 +1,4 @@
+
+f(a: int) requires forall (a: int | a > 0) returns r: int {
+  r = a;
+}

@@ -1,0 +1,4 @@
+
+f(a:int) returns r:int uses a {
+  r = a;
+}

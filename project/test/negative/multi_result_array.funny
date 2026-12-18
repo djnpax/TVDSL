@@ -1,0 +1,7 @@
+
+split(xs: int[])
+  returns s: int, rest: int[]
+{
+  s = 0;
+  rest = xs;
+}

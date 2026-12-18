@@ -1,0 +1,85 @@
+# Грамматика Funny для HW2 (обновлена в рамках проекта: формулы и кванторы)
+
+Ветка: LL(1), рекурсивный спуск.
+Исходная грамматика приложения В приведена к виду без левой рекурсии.
+Приоритет и ассоциативность зафиксированы структурой правил, а не таблицей приоритетов.
+
+Лексер — ДКА из HW1. Пробел и комментарий `//` до конца строки пропускаются,
+но сдвигают позицию. У каждого токена есть строка и столбец (с 1).
+
+ПРОЕКТНОЕ ДОПОЛНЕНИЕ: три лексемы собирает TokenFixer фронтенда проекта
+(без изменения ДКА HW1):
+- `=>` — из слипшихся ASSIGN+GREATER (FATARROW);
+- `|`  — из одиночного ERROR-токена (PIPE);
+- `→` (U+2192, юникодная импликация из EN-версии спецификации) — из ERROR в ARROW.
+
+program        = { definition } EOF ;
+definition     = function | formula ;
+function       = IDENT "(" [ param { "," param } ] ")"
+                 [ "requires" predicate ]
+                 "returns" param { "," param }
+                 [ "ensures" predicate ]
+                 [ "uses" local { "," local } ]
+                 statement ;
+formula        = IDENT "(" [ param { "," param } ] "=>" predicate ";" ;
+                 # статическое определение, в байткод не компилируется
+param          = IDENT ":" type ;
+local          = IDENT [ ":" type ] ;
+type           = "int" [ "[" "]" ] ;
+
+statement      = assign | ifStmt | whileStmt | block | assertStmt | assumeStmt ;
+block          = "{" { statement } "}" ;
+ifStmt         = "if" "(" condition ")" block [ "else" block ] ;
+whileStmt      = "while" "(" condition ")" [ "invariant" predicate ] block ;
+assertStmt     = "assert" predicate ";" ;
+assumeStmt     = "assume" predicate ";" ;
+
+assign         = designator "=" expr ";"
+               | IDENT { "," IDENT } "=" expr ";" ;
+designator     = IDENT [ "[" expr "]" ] ;
+# a[i] = v  в AST сразу раскрывается в  a = set(a, i, v)
+
+expr           = term { ("+" | "-") term } ;          # левая ассоциативность
+term           = unary { ("*" | "/") unary } ;        # левая ассоциативность
+unary          = "-" unary | primary ;                # правая ассоциативность
+primary        = INT
+               | ("length" | IDENT) "(" [ expr { "," expr } ] ")"
+               | ("length" | IDENT) [ "[" expr "]" ]
+               | "(" expr ")" ;
+
+# ДВА входа в логику: condition — условия if/while (кванторы/формулы ЗАПРЕЩЕНЫ,
+# spec Funny «Conditions»), predicate — аннотации requires/ensures/invariant
+# и assert/assume (там атомом может быть квантор или ссылка на формулу).
+condition      = implication ;
+predicate      = implication [с расширенными атомами] ;
+implication    = orExpr [ "->" implication ] ;        # правая ассоциативность
+orExpr         = andExpr { "or" andExpr } ;           # левая, слабее and
+andExpr        = notExpr { "and" notExpr } ;          # левая, сильнее or
+notExpr        = "not" notExpr | atom ;               # сильнее сравнения
+atom           = "true" | "false"
+               | "(" condition ")"                    # внутри скобок — полный предикат
+               | quantifier                            # только в предикатах
+               | formulaRef                           # только в предикатах
+               | expr ("==" | "!=" | "<" | ">" | "<=" | ">=") expr ;
+quantifier     = ("forall" | "exists") "(" IDENT ":" type "|" predicate ")" ;
+formulaRef     = IDENT "(" [ expr { "," expr } ] ")" ;
+                 # атом предиката; если сразу за вызовом стоит оператор
+                 # сравнения — это обычное сравнение с вызовом функции слева
+
+# Скобка в условии. Если сразу после парной ')' стоит оператор сравнения,
+# скобка принадлежит выражению: (a) > 1. Иначе это скобка вокруг условия:
+# (a > 1), (a > 0 and b < 2). Это единственное место, где смотрим дальше одного токена.
+
+# Отклонения от приложения В
+# - Слово function лексером выделяется, но нетерминалом грамматики не является.
+#   Встретив его, парсер сообщает об ошибке и пропускает токен.
+# - Идентификатор HW1 допускает `_`, хотя в книге шаблон [A-Za-z][A-Za-z0-9]*.
+# - Пустой ввод (конец файла, пробелы или только комментарии) — ошибка.
+#   Отдельные не-ASCII символы — лексические ошибки с позицией, не «пустой ввод».
+#   Исключение — стрелка `→`, которую TokenFixer переводит в `->`.
+# - Ветви if и тело while только блоки, как в книге, не произвольный оператор.
+# - Обновление a[i] = v хранится в AST уже как присваивание вызова set.
+# - Лексер не склеивает 1int в один ошибочный токен: это INT и IDENT.
+# - Восстановление — режим паники: внутри оператора синхронизация по `;` или `}`,
+#   внутри функции — по закрывающей `}` тела. На каждой ошибке вход сдвигается
+#   хотя бы на один токен, поэтому парсер не зацикливается.

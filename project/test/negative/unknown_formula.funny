@@ -1,0 +1,4 @@
+
+f(a: int) requires G(a) returns r: int {
+  r = a;
+}

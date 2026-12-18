@@ -1,0 +1,75 @@
+# javap -c divide (int[] ABI + цикл)
+
+Compiled from "divide.funny"
+public final class divide {
+  public static divide$divideRet divide(int, int);
+    Code:
+       0: iconst_0
+       1: istore        2
+       3: iconst_0
+       4: istore        3
+       6: iconst_0
+       7: istore        4
+       9: iconst_0
+      10: istore        5
+      12: iconst_0
+      13: istore        6
+      15: iconst_0
+      16: istore        7
+      18: iconst_0
+      19: istore        8
+      21: iconst_0
+      22: istore        9
+      24: iconst_0
+      25: istore        10
+      27: iconst_0
+      28: istore        11
+      30: iconst_0
+      31: istore        12
+      33: iconst_0
+      34: istore        13
+      36: iconst_0
+      37: istore        2
+      39: iload         0
+      41: istore        3
+      43: iload         3
+      45: iload         1
+      47: if_icmpge     56
+      50: iconst_0
+      51: goto_w        57
+      56: iconst_1
+      57: istore        10
+      59: iload         10
+      61: ifne          69
+      64: goto_w        95
+      69: iload         2
+      71: iconst_1
+      72: iadd
+      73: istore        12
+      75: iload         12
+      77: istore        2
+      79: iload         3
+      81: iload         1
+      83: isub
+      84: istore        13
+      86: iload         13
+      88: istore        3
+      90: goto_w        43
+      95: new           #2                  // class divide$divideRet
+      98: dup
+      99: iload         2
+     101: iload         3
+     103: invokespecial #6                  // Method divide$divideRet."<init>":(II)V
+     106: areturn
+}
+
+# javap -p divide$divideRet (POJO-класс бонусного ABI)
+
+Compiled from "divide.funny"
+public final class divide$divideRet {
+  public final int q;
+  public final int r;
+  public divide$divideRet(int, int);
+  public int q();
+  public int r();
+}

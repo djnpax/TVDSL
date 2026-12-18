@@ -1,0 +1,13 @@
+
+
+minmax3(a: int, b: int, c: int)
+  returns lo: int, hi: int, sum: int
+  ensures lo <= a and lo <= b and lo <= c
+    and hi >= a and hi >= b and hi >= c
+    and sum == a + b + c
+{
+  if (a > b) { hi = a; lo = b; } else { hi = b; lo = a; }
+  if (c > hi) { hi = c; }
+  if (c < lo) { lo = c; }
+  sum = a + b + c;
+}

@@ -1,0 +1,13 @@
+
+control(a:int, b:int) returns r:int uses x {
+  x = 0;
+  if (a < b) {
+    x = a;
+  } else {
+    x = b;
+  }
+  while (x < 10) {
+    x = x + 1;
+  }
+  r = x;
+}

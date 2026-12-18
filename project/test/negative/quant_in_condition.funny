@@ -1,0 +1,4 @@
+
+f(a: int) returns r: int {
+  if (forall (i: int | i > 0)) { r = 1; } else { r = 0; }
+}

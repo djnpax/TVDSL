@@ -1,0 +1,8 @@
+
+sign(x: int) returns r: int {
+  if (x > 0) {
+    r = 1;
+  } else {
+    if (x < 0) { r = -1; } else { r = 0; }
+  }
+}

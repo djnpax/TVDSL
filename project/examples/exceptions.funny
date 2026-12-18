@@ -1,0 +1,17 @@
+
+
+
+
+
+divzero(a: int, b: int) returns r: int {
+  r = a / b;
+}
+
+oob(xs: int[]) returns r: int {
+  r = xs[0];
+}
+
+negwrite() returns a: int[] {
+  a[0] = 1;
+  a[-1] = 5;
+}

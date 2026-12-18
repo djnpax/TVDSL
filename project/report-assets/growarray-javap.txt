@@ -1,0 +1,95 @@
+# javap -v growarray (полный дизассемблерный листинг сгенерированного класса)
+
+Classfile /tmp/jd/growarray.class
+  Last modified Dec 16, 2026; size 389 bytes
+  SHA-256 checksum 6fea542cf3552283f8ef39f00cd78cf973f6d701b59c9d4e6764a78fac3ec4b4
+  Compiled from "growarray.funny"
+public final class growarray
+  minor version: 0
+  major version: 52
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #17                         // growarray
+  super_class: #19                        // java/lang/Object
+  interfaces: 0, fields: 0, methods: 1, attributes: 1
+Constant pool:
+   #1 = Utf8               ImmutableIntArray
+   #2 = Class              #1             // ImmutableIntArray
+   #3 = Utf8               of
+   #4 = Utf8               ([I)LImmutableIntArray;
+   #5 = NameAndType        #3:#4          // of:([I)LImmutableIntArray;
+   #6 = Methodref          #2.#5          // ImmutableIntArray.of:([I)LImmutableIntArray;
+   #7 = Utf8               with
+   #8 = Utf8               (II)LImmutableIntArray;
+   #9 = NameAndType        #7:#8          // with:(II)LImmutableIntArray;
+  #10 = Methodref          #2.#9          // ImmutableIntArray.with:(II)LImmutableIntArray;
+  #11 = Utf8               length
+  #12 = Utf8               ()I
+  #13 = NameAndType        #11:#12        // length:()I
+  #14 = Methodref          #2.#13         // ImmutableIntArray.length:()I
+  #15 = Utf8               Code
+  #16 = Utf8               growarray
+  #17 = Class              #16            // growarray
+  #18 = Utf8               java/lang/Object
+  #19 = Class              #18            // java/lang/Object
+  #20 = Utf8               grow
+  #21 = Utf8               ()LImmutableIntArray;
+  #22 = Utf8               SourceFile
+  #23 = Utf8               growarray.funny
+{
+  public static ImmutableIntArray grow();
+    descriptor: ()LImmutableIntArray;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=11, args_size=0
+         0: iconst_0
+         1: newarray       int
+         3: invokestatic  #6                  // Method ImmutableIntArray.of:([I)LImmutableIntArray;
+         6: astore        0
+         8: iconst_0
+         9: istore        1
+        11: iconst_0
+        12: istore        2
+        14: iconst_0
+        15: newarray       int
+        17: invokestatic  #6                  // Method ImmutableIntArray.of:([I)LImmutableIntArray;
+        20: astore        3
+        22: iconst_0
+        23: istore        4
+        25: iconst_0
+        26: istore        5
+        28: iconst_0
+        29: istore        6
+        31: iconst_0
+        32: istore        7
+        34: iconst_0
+        35: istore        8
+        37: iconst_0
+        38: newarray       int
+        40: invokestatic  #6                  // Method ImmutableIntArray.of:([I)LImmutableIntArray;
+        43: astore        9
+        45: iconst_0
+        46: istore        10
+        48: aload         0
+        50: iconst_0
+        51: bipush        42
+        53: invokevirtual #10                 // Method ImmutableIntArray.with:(II)LImmutableIntArray;
+        56: astore        3
+        58: aload         3
+        60: astore        0
+        62: aload         0
+        64: invokevirtual #14                 // Method ImmutableIntArray.length:()I
+        67: istore        4
+        69: aload         0
+        71: iconst_3
+        72: bipush        17
+        74: invokevirtual #10                 // Method ImmutableIntArray.with:(II)LImmutableIntArray;
+        77: astore        9
+        79: aload         9
+        81: astore        0
+        83: aload         0
+        85: invokevirtual #14                 // Method ImmutableIntArray.length:()I
+        88: istore        10
+        90: aload         0
+        92: areturn
+}
+SourceFile: "growarray.funny"

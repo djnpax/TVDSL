@@ -1,0 +1,7 @@
+
+
+bad(a:int[]) returns r:int uses x {
+  x = length(a);
+  x = a;
+  r = x;
+}

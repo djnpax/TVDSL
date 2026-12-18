@@ -1,0 +1,15 @@
+
+
+
+
+
+
+aliasing(xs: int[])
+  requires length(xs) > 0
+  returns b: int[]
+  uses t: int[]
+{
+  t = xs;
+  t[0] = 99;
+  b = t;
+}

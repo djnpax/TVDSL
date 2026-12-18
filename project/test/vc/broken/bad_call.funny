@@ -1,0 +1,14 @@
+
+safeSqrt(x: int)
+  requires x >= 0
+  returns r: int
+  ensures r >= 0
+{
+  r = x;
+}
+
+caller(y: int)
+  returns z: int
+{
+  z = safeSqrt(y - 1);
+}

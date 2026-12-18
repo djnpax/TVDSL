@@ -1,0 +1,5 @@
+
+f(x: int) => x > 0;
+g(a: int) requires f(a, a) returns r: int {
+  r = a;
+}

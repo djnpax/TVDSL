@@ -1,0 +1,11 @@
+
+
+
+
+
+
+
+arith() returns r:int uses x {
+  x = 5;
+  r = x + 4 + 3;
+}

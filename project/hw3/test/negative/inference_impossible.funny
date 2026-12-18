@@ -1,0 +1,4 @@
+
+bad() returns r:int uses s {
+  r = 0;
+}

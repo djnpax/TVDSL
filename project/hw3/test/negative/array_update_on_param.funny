@@ -1,0 +1,5 @@
+
+bad(a:int[], i:int) returns r:int {
+  a[i] = 0;
+  r = a[i];
+}

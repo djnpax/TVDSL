@@ -1,0 +1,21 @@
+
+
+
+within(x: int, lo: int, hi: int) => lo <= x and x <= hi;
+safe(x: int) => within(x, 0, 100);
+
+bounded(n: int)
+  requires n >= 0
+  returns k: int
+  ensures forall (i: int | 0 <= i and i < n -> i <= k)
+{
+  if (n == 0) { k = 0; } else { k = n - 1; }
+}
+
+doubleSafe(x: int, y: int)
+  requires safe(x) and safe(y)
+  returns s: int
+  ensures s >= 0
+{
+  s = x + y;
+}

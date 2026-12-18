@@ -1,0 +1,33 @@
+
+demo(n:int, xs:int[])
+requires n >= 0 and length(xs) >= 1
+returns out:int, s:int
+uses i, acc, k, junk, ys, tail
+{
+  k = 2 + 3 * 4;               
+  assume n <= 8;
+  assert length(xs) >= 1;
+  ys = xs;
+  i = 0;
+  acc = 0;
+  while (i < n)
+  invariant i >= 0 and i <= n
+  {
+    acc = acc + ys[i] * 2;
+    ys = set(ys, i, ys[i] + 1); 
+    if (acc > 10) {
+      acc = acc - 10;
+    } else {
+      acc = acc + 0;            
+    }
+    i = i + 1;
+  }
+  junk = acc * 0;               
+  out, tail = helper(acc, i);   
+  s = out + tail * 1;           
+}
+
+helper(a:int, b:int) returns x:int, y:int {
+  y = b * (a + b) + b * (a + b); 
+  x = a + b;
+}

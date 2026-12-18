@@ -1,0 +1,8 @@
+
+bad(x: int)
+  requires x >= 1
+  returns y: int
+{
+  y = x;
+  assert (y == 0);
+}

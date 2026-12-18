@@ -1,0 +1,14 @@
+
+
+
+
+
+grow()
+  returns a: int[]
+{
+  a[0] = 42;
+  assert (length(a) == 1);
+  a[3] = 17;
+  assert (length(a) == 4);
+  assert (a[1] == 0 and a[2] == 0);
+}
